@@ -1,0 +1,35 @@
+@import url("../../styles/fonts.css");
+@import url("../../styles/variables.css");
+
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: "Lexend Deca", sans-serif;
+  background-color: var(--white);
+}
+
+.container {
+  max-width: 996px;
+  margin: 0 auto;
+  padding: 10px 0;
+}
+
+img {
+  display: block;
+}
+
+.wrapper {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+main {
+  flex-grow: 1;
+}
