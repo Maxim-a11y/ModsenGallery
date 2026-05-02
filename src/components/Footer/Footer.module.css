@@ -4,7 +4,7 @@
   background-color: var(--neutral-600);
 }
 
-.top {
+.footer-top {
   display: flex;
   justify-content: space-between;
   align-items: center;
@@ -40,7 +40,7 @@
   color: var(--neutral-300);
 }
 
-.bottom {
+.footer-bottom {
   margin-block: 56px;
   display: flex;
   justify-content: space-between;
@@ -83,9 +83,30 @@
 }
 
 .rights {
+  display: block;
   font-weight: 300;
   font-size: 16px;
   line-height: 24px;
   letter-spacing: 0;
   color: var(--neutral-300);
+}
+
+@media (max-width: 768px) {
+  .footer {
+    padding-top: 40px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+    text-align: center;
+    gap: 16px;
+  }
+
+  .col {
+    max-width: none;
+  }
+
+  .rights {
+    text-align: center;
+  }
 }

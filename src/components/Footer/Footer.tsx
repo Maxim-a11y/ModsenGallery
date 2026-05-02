@@ -21,7 +21,7 @@ const Footer: FC = () => {
   return (
     <footer className={styles.footer}>
       <div className="container">
-        <div className={styles.top}>
+        <div className={styles["footer-top"]}>
           <h1 className={styles.logo}>
             <Link to="/Images">
               <LogoSvg />
@@ -39,7 +39,7 @@ const Footer: FC = () => {
           We have images that capture every mood and inspire every vision. From
           breathtaking landscapes to vibrant portraits.
         </p>
-        <div className={styles.bottom}>
+        <div className={styles["footer-bottom"]}>
           <div className={styles.col}>
             <h2 className={styles.title}>Company</h2>
             <ul className={styles.list}>
