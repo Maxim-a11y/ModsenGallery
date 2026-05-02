@@ -11,5 +11,5 @@ interface publicRoute {
 export const publicRoutes: publicRoute[] = [
   { path: "/Images", element: <Images /> },
   { path: "/Favourites", element: <Favourites /> },
-  { path: "/NotFound", element: <NotFound /> },
+  { path: "*", element: <NotFound /> },
 ];
