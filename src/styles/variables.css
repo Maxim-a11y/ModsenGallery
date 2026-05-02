@@ -1,0 +1,17 @@
+:root {
+  --black: #1c1c1c;
+  --white: #ffffff;
+  --error: #db0000;
+
+  --neutral-100: #2c3144;
+  --neutral-200: #393939;
+  --neutral-300: #6e6e6e;
+  --neutral-400: #898989;
+  --neutral-500: #dbdbdb;
+  --neutral-600: #f0f1f1;
+
+  --primary-100: #f17900;
+  --primary-200: #ffb366;
+  --primary-300: #fec387;
+  --primary-400: #fbd7b2;
+}
