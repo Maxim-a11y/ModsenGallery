@@ -1,7 +1,13 @@
-import React from "react";
+import { BrowserRouter } from "react-router-dom";
+import AppRoutes from "./routes/AppRoutes";
+import type { FC } from "react";
 
-const App = () => {
-  return <React.Fragment></React.Fragment>;
+const App: FC = () => {
+  return (
+    <BrowserRouter>
+      <AppRoutes />
+    </BrowserRouter>
+  );
 };
 
 export default App;
