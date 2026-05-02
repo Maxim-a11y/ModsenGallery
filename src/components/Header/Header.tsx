@@ -1,3 +1,4 @@
+import { useState } from "react";
 import type { FC } from "react";
 import { Link, useLocation } from "react-router-dom";
 import MenuButton from "../MenuButton/MenuButton";
@@ -8,6 +9,8 @@ import LogoSvg from "../../assets/img/Logo.svg?react";
 import styles from "./Header.module.css";
 
 const Header: FC = () => {
+  const [toggleBurger, setToggleBurger] = useState<boolean>(false);
+
   const { pathname } = useLocation();
 
   const nav: MenuButtonProps[] = [
@@ -19,15 +22,35 @@ const Header: FC = () => {
     <header className={styles.header}>
       <div className={styles.headerContainer}>
         <div className={styles.inner}>
-          <h1 className="logo">
-            <Link to="/Images">
-              <LogoSvg />
-            </Link>
-          </h1>
-          <nav>
+          <div className={styles.top}>
+            <h1 className="logo">
+              <Link to="/Images">
+                <LogoSvg />
+              </Link>
+            </h1>
+            <button
+              className={
+                toggleBurger
+                  ? `${styles["burger-button"]} ${styles["burger-button--active"]}`
+                  : styles["burger-button"]
+              }
+              onClick={() => setToggleBurger(!toggleBurger)}
+            >
+              <span></span>
+              <span></span>
+              <span></span>
+            </button>
+          </div>
+          <nav
+            className={
+              toggleBurger
+                ? `${styles.nav} ${styles["nav--active"]}`
+                : styles.nav
+            }
+          >
             <ul className={styles.list}>
               {nav.map((item, index) => (
-                <li key={index}>
+                <li className={styles["list-item"]} key={index}>
                   <MenuButton
                     title={item.title}
                     link={item.link}

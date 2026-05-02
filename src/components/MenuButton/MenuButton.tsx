@@ -11,7 +11,12 @@ export interface MenuButtonProps {
 
 const MenuButton: FC<MenuButtonProps> = ({ title, link, svg, active }) => {
   return (
-    <Link to={link} className={active ? styles["link--active"] : styles.link}>
+    <Link
+      to={link}
+      className={
+        active ? `${styles.link} ${styles["link--active"]}` : styles.link
+      }
+    >
       {svg}
       <span>{title}</span>
     </Link>
