@@ -1,0 +1,203 @@
+.section {
+  padding-block: 120px;
+}
+
+.section-top {
+  text-align: center;
+}
+
+.title {
+  font-weight: 800;
+  font-size: 46px;
+  line-height: 60px;
+  letter-spacing: 0;
+  color: var(--black);
+}
+
+.input-wrapper {
+  position: relative;
+  margin: 40px auto;
+  max-width: 490px;
+}
+
+.input {
+  padding: 17px 52px 15px;
+  width: 100%;
+}
+
+.input {
+  font-family: "Lexend Deca", sans-serif;
+  border: 0.5px solid var(--neutral-300);
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: 0;
+  color: var(--neutral-400);
+  outline: none;
+}
+
+.input:focus::placeholder {
+  opacity: 0;
+}
+
+.input-wrapper::before {
+  position: absolute;
+  content: "";
+  width: 24px;
+  height: 24px;
+  background-image: url("../../assets/icons/search.svg");
+  left: 16px;
+  top: 17px;
+}
+
+.catalog-top {
+  padding-block: 16px;
+  margin-bottom: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.logo {
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: 0;
+  color: var(--neutral-100);
+}
+
+.custom-select {
+  position: relative;
+}
+
+.custom-select-btn {
+  width: 180px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border: none;
+  font-family: "Lexend Deca", sans-serif;
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: 0;
+  color: var(--neutral-100);
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.select-options {
+  position: absolute;
+  top: calc(100% + 5px);
+  left: 0;
+  right: 0;
+  padding: 8px;
+  border: 1px solid var(--neutral-500);
+  display: none;
+  list-style: none;
+  background-color: var(--white);
+  box-shadow: 0px 0px 10px 0px rgba(0, 0, 0, 0.1);
+}
+
+.select-options--active {
+  display: block;
+}
+
+.select-option {
+  padding: 8px;
+  font-weight: 300;
+  font-size: 16px;
+  line-height: 24px;
+  letter-spacing: 0;
+  color: var(--neutral-100);
+  cursor: pointer;
+}
+
+.select-option:hover {
+  background-color: var(--neutral-600);
+}
+
+.catalog-cards {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 16px;
+}
+
+.catalog-card {
+  border: 0.5px solid var(--neutral-300);
+  color: var(--primary-100);
+}
+
+.catalog-card-img {
+  width: 100%;
+  height: auto;
+  object-fit: contain;
+}
+
+.catalog-card-bottom {
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.catalog-card-title {
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: 0;
+  color: var(--neutral-100);
+}
+
+.svg {
+  width: 24px;
+  height: 24px;
+  cursor: pointer;
+}
+
+@media (max-width: 1024px) {
+  .catalog-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 768px) {
+  .section {
+    padding-block: 40px;
+  }
+
+  .title {
+    font-size: 30px;
+    line-height: 40px;
+  }
+
+  .input {
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  .input-wrapper {
+    max-width: none;
+    margin: 24px auto;
+  }
+
+  .input-wrapper::before {
+    width: 24px;
+    height: 24px;
+    top: 14px;
+  }
+
+  .catalog-top {
+    padding-block: 11px;
+  }
+
+  .catalog-cards {
+    grid-template-columns: 1fr;
+  }
+
+  .catalog-card-title {
+    font-size: 16px;
+    line-height: 20px;
+  }
+}
