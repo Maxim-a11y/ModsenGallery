@@ -1,13 +1,28 @@
 import { type FC, useState } from "react";
 import styles from "./DropDown.module.css";
+import { type Prod } from "../../utils/Prod";
 
-const DropDown: FC = () => {
-  const [select, setSelect] = useState<string>("Sort by name");
+interface SortType {
+  type: string;
+  name: string;
+}
+
+interface DropDownProps {
+  options: SortType[];
+  onClick: React.Dispatch<React.SetStateAction<keyof Prod | "">>;
+}
+
+const DropDown: FC<DropDownProps> = ({ options, onClick }) => {
+  const [sortType, setSortType] = useState<SortType>({
+    type: "name",
+    name: "Sort by name",
+  });
   const [showSelect, setShowSelect] = useState<boolean>(false);
 
-  const selectHandler: React.MouseEventHandler<HTMLLIElement> = (e) => {
-    setSelect(e.currentTarget.textContent);
+  const selectHandler = (option: SortType) => {
+    setSortType(option);
     setShowSelect(false);
+    onClick(option.type as keyof Prod);
   };
 
   return (
@@ -20,7 +35,9 @@ const DropDown: FC = () => {
         }
         onClick={() => setShowSelect(!showSelect)}
       >
-        <span className={styles["custom-option-selected"]}>{select}</span>
+        <span className={styles["custom-option-selected"]}>
+          {sortType.name}
+        </span>
         <svg
           width="13"
           height="8"
@@ -41,12 +58,15 @@ const DropDown: FC = () => {
             : styles["dropdown-options"]
         }
       >
-        <li className={styles["dropdown-option"]} onClick={selectHandler}>
-          Sort by name
-        </li>
-        <li className={styles["dropdown-option"]} onClick={selectHandler}>
-          Sort by date
-        </li>
+        {options.map((option, index) => (
+          <li
+            className={styles["dropdown-option"]}
+            onClick={() => selectHandler(option)}
+            key={index}
+          >
+            {option.name}
+          </li>
+        ))}
       </ul>
     </div>
   );

@@ -1,23 +1,23 @@
-import { type FC } from "react";
+import { useState, type FC } from "react";
 import styles from "./Images.module.css";
-import FavouritesSvg from "../../assets/icons/Favourite.svg?react";
-import exampleImg from "../../assets/img/exampleImg.png";
 import Search from "../../components/Search/Search";
 import DropDown from "../../components/DropDown/DropDown";
 import ImageCard from "../../components/ImageCard/ImageCard";
+import type { Prod } from "../../utils/Prod";
+import exampleImg from "../../assets/img/exampleImg.png";
+import { useSort } from "../../hooks/useSort";
 
-interface ExampleFields {
-  img: string;
-  title: string;
-  svg: React.ReactNode;
-}
+const data: Prod[] = [
+  { id: 1, name: "Development", url: exampleImg, date: "07.05.2018" },
+  { id: 2, name: "Development", url: exampleImg, date: "07.05.2013" },
+  { id: 3, name: "Development", url: exampleImg, date: "07.02.2018" },
+  { id: 4, name: "Development", url: exampleImg, date: "01.05.2015" },
+  { id: 5, name: "Development", url: exampleImg, date: "19.04.2022" },
+];
 
 const Images: FC = () => {
-  const example: ExampleFields = {
-    img: exampleImg,
-    title: "Development",
-    svg: <FavouritesSvg className={styles.svg} />,
-  };
+  const [sortType, setSortType] = useState<keyof Prod | "">("name");
+  const sortedProds = useSort(data, sortType);
 
   return (
     <section className={styles.section}>
@@ -29,34 +29,18 @@ const Images: FC = () => {
         <div className={styles.catalog}>
           <div className={styles["catalog-top"]}>
             <h3 className={styles.logo}>Results</h3>
-            <DropDown />
+            <DropDown
+              options={[
+                { type: "name", name: "Sort by name" },
+                { type: "data", name: "Sort by data" },
+              ]}
+              onClick={setSortType}
+            />
           </div>
           <div className={styles["catalog-cards"]}>
-            <ImageCard
-              title={example.title}
-              img={example.img}
-              svg={example.svg}
-            />
-            <ImageCard
-              title={example.title}
-              img={example.img}
-              svg={example.svg}
-            />
-            <ImageCard
-              title={example.title}
-              img={example.img}
-              svg={example.svg}
-            />
-            <ImageCard
-              title={example.title}
-              img={example.img}
-              svg={example.svg}
-            />
-            <ImageCard
-              title={example.title}
-              img={example.img}
-              svg={example.svg}
-            />
+            {sortedProds.map((prod) => (
+              <ImageCard prod={prod} />
+            ))}
           </div>
         </div>
       </div>
