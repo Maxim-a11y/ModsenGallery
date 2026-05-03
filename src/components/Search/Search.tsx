@@ -3,12 +3,18 @@ import styles from "./Search.module.css";
 
 interface SearchProps {
   placeholder: string;
+  onChange: (value: string) => void;
 }
 
-const Search: FC<SearchProps> = ({ placeholder }) => {
+const Search: FC<SearchProps> = ({ placeholder, onChange }) => {
   return (
     <div className={styles["input-wrapper"]}>
-      <input className={styles.input} placeholder={placeholder} type="text" />
+      <input
+        className={styles.input}
+        onChange={(e) => onChange(e.target.value)}
+        placeholder={placeholder}
+        type="text"
+      />
     </div>
   );
 };
