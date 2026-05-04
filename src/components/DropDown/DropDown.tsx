@@ -1,6 +1,5 @@
 import { type FC, useState } from "react";
 import styles from "./DropDown.module.css";
-import { type Prod } from "../../utils/Prod";
 
 interface SortType {
   type: string;
@@ -9,7 +8,7 @@ interface SortType {
 
 interface DropDownProps {
   options: SortType[];
-  onClick: React.Dispatch<React.SetStateAction<keyof Prod | "">>;
+  onClick: (value: string) => void;
 }
 
 const DropDown: FC<DropDownProps> = ({ options, onClick }) => {
@@ -17,12 +16,13 @@ const DropDown: FC<DropDownProps> = ({ options, onClick }) => {
     type: "name",
     name: "Sort by name",
   });
+
   const [showSelect, setShowSelect] = useState<boolean>(false);
 
   const selectHandler = (option: SortType) => {
     setSortType(option);
     setShowSelect(false);
-    onClick(option.type as keyof Prod);
+    onClick(option.type);
   };
 
   return (

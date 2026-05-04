@@ -1,26 +1,43 @@
-import { useState, type FC } from "react";
+import { useEffect, type FC } from "react";
 import styles from "./Images.module.css";
 import Search from "../../components/Search/Search";
 import DropDown from "../../components/DropDown/DropDown";
 import ImageCard from "../../components/ImageCard/ImageCard";
-import type { Prod } from "../../utils/Prod";
-import exampleImg from "../../assets/img/exampleImg.png";
-import { useSort } from "../../hooks/useSort";
-import { useSearch } from "../../hooks/useSearch";
-
-const data: Prod[] = [
-  { id: 1, name: "Develorcpment", url: exampleImg, date: "07.05.2018" },
-  { id: 2, name: "Develordpment", url: exampleImg, date: "07.05.2013" },
-  { id: 3, name: "Developdment", url: exampleImg, date: "07.02.2018" },
-  { id: 4, name: "Developmment", url: exampleImg, date: "01.05.2015" },
-  { id: 5, name: "Developcment", url: exampleImg, date: "19.04.2022" },
-];
+import { getPagesArray } from "../../utils/page";
+import Pagination from "../../components/Pagination/Pagination";
+import Loader from "../../components/Loader/Loader";
+import NotFoundImg from "../../assets/img/not-found-bg.png";
+import Popup from "../../components/Popup/Popup";
+import { useImagesData } from "../../hooks/useImagesData";
+import { useImagePopup } from "../../hooks/useImagePopup";
 
 const Images: FC = () => {
-  const [searchQuery, setSearchQuery] = useState<string>("");
-  const [sortType, setSortType] = useState<keyof Prod | "">("name");
-  const searchedProds = useSearch(data, searchQuery);
-  const sortedProds = useSort(searchedProds, sortType);
+  const {
+    prods,
+    isLoading,
+    searchQuery,
+    setSearchQuery,
+    sortType,
+    setSortType,
+    page,
+    setPage,
+    totalPages,
+  } = useImagesData();
+
+  const {
+    isStepLoading,
+    handleNext,
+    handlePrev,
+    openPopup,
+    closePopup,
+    selectedProd,
+  } = useImagePopup(prods);
+
+  useEffect(() => {
+    closePopup();
+  }, [searchQuery, sortType, page]);
+
+  const pagesArray = getPagesArray(totalPages);
 
   return (
     <section className={styles.section}>
@@ -29,24 +46,49 @@ const Images: FC = () => {
           <h2 className={styles.title}>Let's find some images here!</h2>
           <Search placeholder="Search" onChange={setSearchQuery} />
         </div>
-        <div className={styles.catalog}>
-          <div className={styles["catalog-top"]}>
-            <h3 className={styles.logo}>Results</h3>
-            <DropDown
-              options={[
-                { type: "name", name: "Sort by name" },
-                { type: "data", name: "Sort by data" },
-              ]}
-              onClick={setSortType}
+        {isLoading ? (
+          <Loader />
+        ) : prods.length === 0 ? (
+          <div className={styles["not-found"]}>
+            <p className={styles.text}>No result for your search</p>
+            <img className={styles["not-found-img"]} src={NotFoundImg} alt="" />
+          </div>
+        ) : (
+          <div className={styles.catalog}>
+            <div className={styles["catalog-top"]}>
+              <h3 className={styles.logo}>Results</h3>
+              <DropDown
+                options={[
+                  { type: "name", name: "Sort by name" },
+                  { type: "data", name: "Sort by date" },
+                ]}
+                onClick={setSortType}
+              />
+            </div>
+            <div className={styles["catalog-cards"]}>
+              {prods.map((prod, index) => (
+                <div key={prod.id} onClick={() => openPopup(index)}>
+                  <ImageCard prod={prod} />
+                </div>
+              ))}
+            </div>
+            <Pagination
+              setPage={setPage}
+              currentPage={page}
+              pages={pagesArray}
             />
           </div>
-          <div className={styles["catalog-cards"]}>
-            {sortedProds.map((prod) => (
-              <ImageCard prod={prod} />
-            ))}
-          </div>
-        </div>
+        )}
       </div>
+      {selectedProd && (
+        <Popup
+          option={selectedProd}
+          onClose={closePopup}
+          onNext={handleNext}
+          onPrev={handlePrev}
+          isLoading={isStepLoading}
+        />
+      )}
     </section>
   );
 };

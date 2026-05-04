@@ -1,7 +1,8 @@
 import type { FC } from "react";
 import styles from "./ImageCard.module.css";
 import FavouritesSvg from "../../assets/icons/Favourite.svg?react";
-import type { Prod } from "../../utils/Prod";
+import FavouritesSvgFilled from "../../assets/icons/Favourite-filled.svg?react";
+import type { Prod } from "../../utils/prod";
 
 interface ImageCardProps {
   prod: Prod;
@@ -15,7 +16,12 @@ const ImageCard: FC<ImageCardProps> = ({ prod }) => {
       </div>
       <div className={styles["card-bottom"]}>
         <h3 className={styles["card-title"]}>{prod.name}</h3>
-        <FavouritesSvg className={styles["card-svg"]} />
+        <div className={styles["favorite-button"]}>
+          <FavouritesSvg className={`${styles["svg"]} ${styles["outline"]}`} />
+          <FavouritesSvgFilled
+            className={`${styles["svg"]} ${styles["filled"]}`}
+          />
+        </div>
       </div>
     </div>
   );

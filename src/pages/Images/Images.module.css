@@ -1,5 +1,5 @@
 .section {
-  padding-block: 120px;
+  padding-top: 120px;
 }
 
 .section-top {
@@ -13,6 +13,10 @@
   line-height: 60px;
   letter-spacing: 0;
   color: var(--black);
+}
+
+.catalog {
+  padding-bottom: 120px;
 }
 
 .catalog-top {
@@ -32,9 +36,26 @@
 }
 
 .catalog-cards {
+  margin-bottom: 24px;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
   gap: 16px;
+}
+
+.text {
+  margin-bottom: 40px;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: 0;
+  color: var(--neutral-300);
+  text-align: center;
+}
+
+.not-found-img {
+  max-width: 996px;
+  width: 100%;
+  height: auto;
 }
 
 @media (max-width: 1024px) {
@@ -45,13 +66,17 @@
 
 @media (max-width: 768px) {
   .section {
-    padding-block: 40px;
+    padding-top: 40px;
   }
 
   .title {
     margin-bottom: 24px;
     font-size: 30px;
     line-height: 40px;
+  }
+
+  .catalog {
+    padding-bottom: 40px;
   }
 
   .catalog-top {
