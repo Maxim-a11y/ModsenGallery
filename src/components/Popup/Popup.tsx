@@ -1,6 +1,6 @@
 import styles from "./Popup.module.css";
 import ArrowSvg from "../../assets/icons/arrow.svg?react";
-import type { Prod } from "../../utils/prod";
+import type { Prod } from "../../utils/Prod";
 import type { FC } from "react";
 import FavouritesSvg from "../../assets/icons/Favourite.svg?react";
 import FavouritesSvgFilled from "../../assets/icons/Favourite-filled.svg?react";
@@ -12,6 +12,8 @@ interface PopupProps {
   onNext: () => void;
   onPrev: () => void;
   isLoading: boolean;
+  isFavourite: boolean;
+  onToggleFavourite: (e: React.MouseEvent) => void;
 }
 
 const Popup: FC<PopupProps> = ({
@@ -20,6 +22,8 @@ const Popup: FC<PopupProps> = ({
   onNext,
   onPrev,
   isLoading,
+  isFavourite,
+  onToggleFavourite,
 }) => {
   return (
     <div className={styles.popup} onClick={onClose}>
@@ -42,13 +46,19 @@ const Popup: FC<PopupProps> = ({
                 <img className={styles.img} src={option.url} alt="" />
                 <div className={styles["popup-bottom"]}>
                   <h2 className={styles.title}>{option.name}</h2>
-                  <div className={styles["favorite-button"]}>
-                    <FavouritesSvg
-                      className={`${styles["svg"]} ${styles["outline"]}`}
-                    />
-                    <FavouritesSvgFilled
-                      className={`${styles["svg"]} ${styles["filled"]}`}
-                    />
+                  <div
+                    className={styles["favorite-button"]}
+                    onClick={onToggleFavourite}
+                  >
+                    {isFavourite ? (
+                      <FavouritesSvgFilled
+                        className={`${styles["svg"]} ${styles["filled"]}`}
+                      />
+                    ) : (
+                      <FavouritesSvg
+                        className={`${styles["svg"]} ${styles["outline"]}`}
+                      />
+                    )}
                   </div>
                 </div>
               </div>
