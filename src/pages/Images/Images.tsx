@@ -1,8 +1,96 @@
-import type { FC } from "react";
-import "./Images.css";
+import { useEffect, type FC } from "react";
+import styles from "./Images.module.css";
+import Search from "../../components/Search/Search";
+import DropDown from "../../components/DropDown/DropDown";
+import ImageCard from "../../components/ImageCard/ImageCard";
+import { getPagesArray } from "../../utils/page";
+import Pagination from "../../components/Pagination/Pagination";
+import Loader from "../../components/Loader/Loader";
+import NotFoundImg from "../../assets/img/not-found-bg.png";
+import Popup from "../../components/Popup/Popup";
+import { useImagesData } from "../../hooks/useImagesData";
+import { useImagePopup } from "../../hooks/useImagePopup";
 
 const Images: FC = () => {
-  return <section></section>;
+  const {
+    prods,
+    isLoading,
+    searchQuery,
+    setSearchQuery,
+    sortType,
+    setSortType,
+    page,
+    setPage,
+    totalPages,
+  } = useImagesData();
+
+  const {
+    isStepLoading,
+    handleNext,
+    handlePrev,
+    openPopup,
+    closePopup,
+    selectedProd,
+  } = useImagePopup(prods);
+
+  useEffect(() => {
+    closePopup();
+  }, [searchQuery, sortType, page]);
+
+  const pagesArray = getPagesArray(totalPages);
+
+  return (
+    <section className={styles.section}>
+      <div className="container">
+        <div className={styles["section-top"]}>
+          <h2 className={styles.title}>Let's find some images here!</h2>
+          <Search placeholder="Search" onChange={setSearchQuery} />
+        </div>
+        {isLoading ? (
+          <Loader />
+        ) : prods.length === 0 ? (
+          <div className={styles["not-found"]}>
+            <p className={styles.text}>No result for your search</p>
+            <img className={styles["not-found-img"]} src={NotFoundImg} alt="" />
+          </div>
+        ) : (
+          <div className={styles.catalog}>
+            <div className={styles["catalog-top"]}>
+              <h3 className={styles.logo}>Results</h3>
+              <DropDown
+                options={[
+                  { type: "name", name: "Sort by name" },
+                  { type: "data", name: "Sort by date" },
+                ]}
+                onClick={setSortType}
+              />
+            </div>
+            <div className={styles["catalog-cards"]}>
+              {prods.map((prod, index) => (
+                <div key={prod.id} onClick={() => openPopup(index)}>
+                  <ImageCard prod={prod} />
+                </div>
+              ))}
+            </div>
+            <Pagination
+              setPage={setPage}
+              currentPage={page}
+              pages={pagesArray}
+            />
+          </div>
+        )}
+      </div>
+      {selectedProd && (
+        <Popup
+          option={selectedProd}
+          onClose={closePopup}
+          onNext={handleNext}
+          onPrev={handlePrev}
+          isLoading={isStepLoading}
+        />
+      )}
+    </section>
+  );
 };
 
 export default Images;

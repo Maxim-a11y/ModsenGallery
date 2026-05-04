@@ -1,0 +1,49 @@
+.pagination {
+  display: flex;
+  justify-content: end;
+  align-items: center;
+  gap: 8px;
+}
+
+.pagination-inner {
+  width: 256px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.prev,
+.next {
+  border: none;
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.prev-svg,
+.next-svg {
+  width: 24px;
+  height: 24px;
+}
+
+.prev-svg {
+  transform: rotate(180deg);
+}
+
+.page {
+  padding: 4px 11px;
+  border: none;
+  font-family: "Lexend Deca", sans-serif;
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: 0;
+  color: var(--neutral-100);
+  background-color: transparent;
+  cursor: pointer;
+}
+
+.page--active {
+  font-weight: 600;
+  color: var(--white);
+  background-color: var(--primary-100);
+}

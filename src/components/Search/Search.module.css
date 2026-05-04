@@ -1,0 +1,55 @@
+.input-wrapper {
+  position: relative;
+  margin-inline: auto;
+  margin-bottom: 40px;
+  max-width: 490px;
+}
+
+.input {
+  padding: 17px 52px 15px;
+  width: 100%;
+}
+
+.input {
+  font-family: "Lexend Deca", sans-serif;
+  border: 0.5px solid var(--neutral-300);
+  font-weight: 300;
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: 0;
+  color: var(--neutral-400);
+  outline: none;
+}
+
+.input:focus::placeholder {
+  opacity: 0;
+}
+
+.input-wrapper::before {
+  position: absolute;
+  content: "";
+  width: 24px;
+  height: 24px;
+  background-image: url("../../assets/icons/search.svg");
+  left: 16px;
+  top: 17px;
+}
+
+@media (max-width: 768px) {
+  .input {
+    font-size: 14px;
+    line-height: 18px;
+  }
+
+  .input-wrapper {
+    max-width: none;
+    margin-inline: auto;
+    margin-bottom: 24px;
+  }
+
+  .input-wrapper::before {
+    width: 24px;
+    height: 24px;
+    top: 14px;
+  }
+}
