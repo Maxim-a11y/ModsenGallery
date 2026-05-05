@@ -1,0 +1,46 @@
+.error {
+  padding-top: 120px;
+  text-align: center;
+}
+
+.title {
+  margin-bottom: 40px;
+  font-weight: 800;
+  font-size: 46px;
+  line-height: 60px;
+  letter-spacing: 0;
+  color: var(--black);
+}
+
+.text {
+  margin-bottom: 40px;
+  font-weight: 600;
+  font-size: 18px;
+  line-height: 24px;
+  letter-spacing: 0;
+  color: var(--neutral-300);
+}
+
+.button {
+  display: flex;
+  justify-content: center;
+}
+
+.img {
+  width: 100%;
+  height: auto;
+}
+
+@media (max-width: 768px) {
+  .title {
+    margin-bottom: 24px;
+    font-size: 30px;
+    line-height: 40px;
+  }
+
+  .text {
+    margin-bottom: 24px;
+    font-size: 14px;
+    line-height: 18px;
+  }
+}

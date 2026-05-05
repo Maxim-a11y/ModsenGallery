@@ -27,7 +27,6 @@ export interface FetchImagesResponse {
 class ImageService {
   static async getAll(params: FetchImagesParams): Promise<FetchImagesResponse> {
     const order = params.sortType === "date" ? "desc" : "";
-
     const response = await axios.get<ApiResponse>(API_URL, {
       params: {
         name_like: params.searchQuery,

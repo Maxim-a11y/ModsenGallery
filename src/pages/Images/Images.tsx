@@ -18,6 +18,7 @@ const Images: FC = () => {
   const {
     prods,
     isLoading,
+    error,
     searchQuery,
     setSearchQuery,
     sortType,
@@ -41,6 +42,10 @@ const Images: FC = () => {
   }, [searchQuery, sortType, page]);
 
   const pagesArray = getPagesArray(totalPages);
+
+  if (error) {
+    throw new Error(error);
+  }
 
   return (
     <section className={styles.section}>
