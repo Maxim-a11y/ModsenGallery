@@ -1,0 +1,37 @@
+.loader {
+  min-height: 1076px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+@property --angle {
+  syntax: "<angle>";
+  initial-value: 0deg;
+  inherits: false;
+}
+
+@keyframes spinGradient {
+  0% {
+    --angle: 0deg;
+  }
+  100% {
+    --angle: 360deg;
+  }
+}
+
+.icon :global(foreignObject div) {
+  background: conic-gradient(
+    from var(--angle),
+    rgba(219, 219, 219, 1) 0deg,
+    rgba(255, 255, 255, 0) 360deg
+  ) !important;
+  animation: spinGradient 1s linear infinite;
+}
+
+@media (max-width: 1024px) {
+  .icon {
+    width: 89px;
+    height: 100px;
+  }
+}
