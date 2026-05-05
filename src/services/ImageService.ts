@@ -26,11 +26,13 @@ export interface FetchImagesResponse {
 
 class ImageService {
   static async getAll(params: FetchImagesParams): Promise<FetchImagesResponse> {
+    const order = params.sortType === "date" ? "desc" : "";
+
     const response = await axios.get<ApiResponse>(API_URL, {
       params: {
         name_like: params.searchQuery,
         _sort: params.sortType,
-        _order: "asc",
+        _order: order,
         _limit: limit,
         _page: params.page,
       },

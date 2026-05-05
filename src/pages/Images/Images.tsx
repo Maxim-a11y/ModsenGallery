@@ -66,6 +66,7 @@ const Images: FC = () => {
                   { type: "data", name: "Sort by date" },
                 ]}
                 onClick={setSortType}
+                value={sortType}
               />
             </div>
             <div className={styles["catalog-cards"]}>

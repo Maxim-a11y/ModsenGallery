@@ -9,18 +9,14 @@ interface SortType {
 interface DropDownProps {
   options: SortType[];
   onClick: (value: string) => void;
+  value: string;
 }
 
-const DropDown: FC<DropDownProps> = ({ options, onClick }) => {
-  const [sortType, setSortType] = useState<SortType>({
-    type: "name",
-    name: "Sort by name",
-  });
-
+const DropDown: FC<DropDownProps> = ({ options, onClick, value }) => {
+  const currentOption = options.find((opt) => opt.type === value) || options[0];
   const [showSelect, setShowSelect] = useState<boolean>(false);
 
   const selectHandler = (option: SortType) => {
-    setSortType(option);
     setShowSelect(false);
     onClick(option.type);
   };
@@ -36,7 +32,7 @@ const DropDown: FC<DropDownProps> = ({ options, onClick }) => {
         onClick={() => setShowSelect(!showSelect)}
       >
         <span className={styles["custom-option-selected"]}>
-          {sortType.name}
+          {currentOption.name}
         </span>
         <svg
           width="13"

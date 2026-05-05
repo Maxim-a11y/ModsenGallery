@@ -44,22 +44,22 @@ const Footer: FC = () => {
             <h2 className={styles.title}>Company</h2>
             <ul className={styles.list}>
               <li>
-                <Link to="/NotFound" className={styles["list-link"]}>
+                <Link to="/About" className={styles["list-link"]}>
                   About
                 </Link>
               </li>
               <li>
-                <Link to="/NotFound" className={styles["list-link"]}>
+                <Link to="/Features" className={styles["list-link"]}>
                   Features
                 </Link>
               </li>
               <li>
-                <Link to="/NotFound" className={styles["list-link"]}>
+                <Link to="/Works" className={styles["list-link"]}>
                   Works
                 </Link>
               </li>
               <li>
-                <Link to="/NotFound" className={styles["list-link"]}>
+                <Link to="/Career" className={styles["list-link"]}>
                   Career
                 </Link>
               </li>
@@ -69,22 +69,22 @@ const Footer: FC = () => {
             <h2 className={styles.title}>Help</h2>
             <ul className={styles.list}>
               <li>
-                <Link to="/NotFound" className={styles["list-link"]}>
+                <Link to="/Company support" className={styles["list-link"]}>
                   Company support
                 </Link>
               </li>
               <li>
-                <Link to="/NotFound" className={styles["list-link"]}>
+                <Link to="/Delivery details" className={styles["list-link"]}>
                   Delivery details
                 </Link>
               </li>
               <li>
-                <Link to="/NotFound" className={styles["list-link"]}>
+                <Link to="/Terms & conditions" className={styles["list-link"]}>
                   Terms & conditions
                 </Link>
               </li>
               <li>
-                <Link to="/NotFound" className={styles["list-link"]}>
+                <Link to="/Privacy policy" className={styles["list-link"]}>
                   Privacy policy
                 </Link>
               </li>

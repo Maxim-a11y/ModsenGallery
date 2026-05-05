@@ -39,9 +39,23 @@
   object-fit: contain;
 }
 
+@media (max-width: 1024px) {
+  .catalog-cards {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
 @media (max-width: 768px) {
   .favourites {
     padding-top: 40px;
+  }
+
+  .catalog {
+    padding-bottom: 40px;
+  }
+
+  .catalog-cards {
+    grid-template-columns: 1fr;
   }
 
   .title {

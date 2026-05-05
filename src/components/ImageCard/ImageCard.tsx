@@ -24,13 +24,9 @@ const ImageCard: FC<ImageCardProps> = ({
         <h3 className={styles["card-title"]}>{prod.name}</h3>
         <div className={styles["favorite-button"]} onClick={onToggleFavourite}>
           {isFavourite ? (
-            <FavouritesSvgFilled
-              className={`${styles["svg"]} ${styles["filled"]}`}
-            />
+            <FavouritesSvgFilled className={`${styles["svg"]}`} />
           ) : (
-            <FavouritesSvg
-              className={`${styles["svg"]} ${styles["outline"]}`}
-            />
+            <FavouritesSvg className={`${styles["svg"]}`} />
           )}
         </div>
       </div>

@@ -51,13 +51,9 @@ const Popup: FC<PopupProps> = ({
                     onClick={onToggleFavourite}
                   >
                     {isFavourite ? (
-                      <FavouritesSvgFilled
-                        className={`${styles["svg"]} ${styles["filled"]}`}
-                      />
+                      <FavouritesSvgFilled className={`${styles["svg"]}`} />
                     ) : (
-                      <FavouritesSvg
-                        className={`${styles["svg"]} ${styles["outline"]}`}
-                      />
+                      <FavouritesSvg className={`${styles["svg"]}`} />
                     )}
                   </div>
                 </div>
