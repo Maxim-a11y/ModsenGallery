@@ -1,4 +1,4 @@
-import type { Prod } from "./Prod";
+import type { Prod } from "./prod";
 
 interface PageCalculationParams {
   limit: number;

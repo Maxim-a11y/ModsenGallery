@@ -1,5 +1,5 @@
 import styles from "./Popup.module.css";
-import type { Prod } from "../../utils/Prod";
+import type { Prod } from "../../utils/prod";
 import type { FC } from "react";
 import {
   FavoriteIconEmpty,

@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { useFetching } from "./useFetching";
-import type { Prod } from "../utils/Prod";
+import type { Prod } from "../utils/prod";
 
 export const useImagePopup = (prods: Prod[]) => {
   const [selectedIndex, setSelectedIndex] = useState<number | null>(null);
