@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import ImageService from "../services/ImageService";
 import { useFetching } from "./useFetching";
-import type { Prod } from "../utils/prod";
+import type { Prod } from "../utils/Prod";
 import { useDebounce } from "./useDebounce";
 
 interface data {
@@ -17,6 +17,7 @@ export const useImagesData = () => {
   const [sortType, setSortType] = useState<string>("name");
   const [totalPages, setTotalPages] = useState<number>(0);
   const [page, setPage] = useState<number>(1);
+  const [limit, setLimit] = useState<number>(9);
 
   const debouncedSearchQuery = useDebounce(searchQuery, 450);
 
@@ -45,6 +46,7 @@ export const useImagesData = () => {
 
     setProds(response.data);
     setTotalPages(calculatedTotalPages);
+    setLimit(response.limit);
   });
 
   const changeSearchQuery = (query: string) => {
@@ -65,6 +67,7 @@ export const useImagesData = () => {
     prods,
     isLoading,
     error,
+    limit,
     searchQuery,
     setSearchQuery: changeSearchQuery,
     sortType,
@@ -72,5 +75,6 @@ export const useImagesData = () => {
     page,
     setPage,
     totalPages,
+    fetchProds,
   };
 };

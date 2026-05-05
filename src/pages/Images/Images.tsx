@@ -3,7 +3,6 @@ import styles from "./Images.module.css";
 import Search from "../../components/Search/Search";
 import DropDown from "../../components/DropDown/DropDown";
 import ImageCard from "../../components/ImageCard/ImageCard";
-import { getPagesArray } from "../../utils/page";
 import Pagination from "../../components/Pagination/Pagination";
 import Loader from "../../components/Loader/Loader";
 import NotFoundImg from "../../assets/img/not-found-bg.png";
@@ -11,6 +10,7 @@ import Popup from "../../components/Popup/Popup";
 import { useImagesData } from "../../hooks/useImagesData";
 import { useImagePopup } from "../../hooks/useImagePopup";
 import { useFavourite } from "../../hooks/useFavourite";
+import ErrorView from "../../components/ErrorView/ErrorView";
 
 const Images: FC = () => {
   const { isFavourite, toggle } = useFavourite();
@@ -18,6 +18,7 @@ const Images: FC = () => {
   const {
     prods,
     isLoading,
+    fetchProds,
     error,
     searchQuery,
     setSearchQuery,
@@ -41,12 +42,6 @@ const Images: FC = () => {
     closePopup();
   }, [searchQuery, sortType, page]);
 
-  const pagesArray = getPagesArray(totalPages);
-
-  if (error) {
-    throw new Error(error);
-  }
-
   return (
     <section className={styles.section}>
       <div className="container">
@@ -56,6 +51,8 @@ const Images: FC = () => {
         </div>
         {isLoading ? (
           <Loader />
+        ) : error ? (
+          <ErrorView msg={error} onRetry={fetchProds} />
         ) : prods.length === 0 ? (
           <div className={styles["not-found"]}>
             <p className={styles.text}>No result for your search</p>
@@ -89,9 +86,9 @@ const Images: FC = () => {
               ))}
             </div>
             <Pagination
-              setPage={setPage}
+              totalPages={totalPages}
               currentPage={page}
-              pages={pagesArray}
+              setPage={setPage}
             />
           </div>
         )}

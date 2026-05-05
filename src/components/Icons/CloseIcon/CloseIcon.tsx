@@ -14,9 +14,10 @@ const CloseIcon: FC<iconProps> = ({
       fill={color}
       xmlns="http://www.w3.org/2000/svg"
     >
-      <path d="M14 12.083H2V10.583H14V12.083Z" fill={color} />
-      <path d="M14 8.75H2V7.25H14V8.75Z" fill={color} />
-      <path d="M14 5.41699H2V3.91699H14V5.41699Z" fill={color} />
+      <path
+        d="M13.0488 4.0127L9.06055 8L13.0488 11.9883L11.9883 13.0488L8 9.06055L4.0127 13.0488L2.95117 11.9883L6.93848 8L2.95117 4.0127L4.0127 2.95117L8 6.93848L11.9883 2.95117L13.0488 4.0127Z"
+        fill={color}
+      />
     </svg>
   );
 };

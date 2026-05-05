@@ -25,6 +25,11 @@
   height: 24px;
 }
 
+.prev-disabled,
+.next-disabled {
+  opacity: 0.5;
+}
+
 .prev-svg {
   transform: rotate(180deg);
 }
@@ -51,4 +56,8 @@
   font-weight: 600;
   color: var(--white);
   background-color: var(--primary-100);
+}
+
+.page--active:hover {
+  color: var(--white);
 }

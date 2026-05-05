@@ -5,17 +5,19 @@ import styles from "./Button.module.css";
 interface ButtonProps {
   content: string;
   path?: string;
+  callback?: () => void;
 }
 
-const Button: FC<ButtonProps> = ({ content, path }) => {
+const Button: FC<ButtonProps> = ({ content, path, callback }) => {
   const navigate = useNavigate();
 
-  const route = () => {
+  const onClick = () => {
     if (path) navigate(`/${path}`);
+    if (callback) callback();
   };
 
   return (
-    <button className={styles.button} onClick={route}>
+    <button className={styles.button} onClick={onClick}>
       {content}
     </button>
   );

@@ -1,5 +1,5 @@
 import { createSlice, type PayloadAction } from "@reduxjs/toolkit";
-import { type Prod } from "../../utils/prod";
+import { type Prod } from "../../utils/Prod";
 
 interface FavouritesState {
   items: Prod[];

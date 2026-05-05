@@ -1,5 +1,5 @@
 import styles from "./Popup.module.css";
-import type { Prod } from "../../utils/prod";
+import type { Prod } from "../../utils/Prod";
 import type { FC } from "react";
 import {
   FavoriteIconEmpty,
@@ -7,6 +7,7 @@ import {
 } from "../Icons/FavouriteIcon/FavouriteIcon";
 import Loader from "../Loader/Loader";
 import ArrowIcon from "../Icons/ArrowIcon/ArrowIcon";
+import CloseIcon from "../Icons/CloseIcon/CloseIcon";
 
 interface PopupProps {
   option: Prod;
@@ -33,15 +34,17 @@ const Popup: FC<PopupProps> = ({
         {isLoading ? (
           <Loader />
         ) : (
-          <div className="inner">
+          <div className={styles.inner}>
             <div className={styles["popup-top"]}>
               <button className={styles["close"]} onClick={onClose}>
-                <span></span>
-                <span></span>
+                <CloseIcon width={32} height={32} color="#fff" />
               </button>
             </div>
             <div className={styles["prod-inner"]}>
-              <button className={styles.button} onClick={onPrev}>
+              <button
+                className={`${styles.button} ${styles.prev}`}
+                onClick={onPrev}
+              >
                 <ArrowIcon width={24} height={24} rotation={-90} />
               </button>
               <div className={styles["popup-content"]}>
@@ -68,7 +71,10 @@ const Popup: FC<PopupProps> = ({
                   </div>
                 </div>
               </div>
-              <button className={styles.button} onClick={onNext}>
+              <button
+                className={`${styles.button} ${styles.next}`}
+                onClick={onNext}
+              >
                 <ArrowIcon width={24} height={24} rotation={90} />
               </button>
             </div>

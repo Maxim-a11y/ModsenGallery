@@ -1,6 +1,6 @@
 import { useAppDispatch, useAppSelector } from "../store/hooks";
 import { toggleFavourite } from "../store/slices/favouritesSlice";
-import { type Prod } from "../utils/prod";
+import { type Prod } from "../utils/Prod";
 
 export const useFavourite = () => {
   const dispatch = useAppDispatch();

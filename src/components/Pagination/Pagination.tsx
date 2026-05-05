@@ -1,33 +1,41 @@
-import type { FC } from "react";
+import { useMemo, type FC } from "react";
 import styles from "./Pagination.module.css";
 import ArrowIcon from "../Icons/ArrowIcon/ArrowIcon";
+import { getPagesArray, getVisiblePages } from "../../utils/page";
 
 interface PaginationProps {
-  pages: number[];
+  totalPages: number;
   currentPage: number;
   setPage: (p: number) => void;
 }
 
-const Pagination: FC<PaginationProps> = ({ pages, currentPage, setPage }) => {
-  const pageSize = 5;
-  const currentChunkIndex = Math.floor((currentPage - 1) / pageSize);
-  const start = currentChunkIndex * pageSize;
-  const end = start + pageSize;
-  const visiblePages = pages.slice(start, end);
+const Pagination: FC<PaginationProps> = ({
+  totalPages,
+  currentPage,
+  setPage,
+}) => {
+  const pagesArray = useMemo(() => getPagesArray(totalPages), [totalPages]);
+  const visiblePages = getVisiblePages(pagesArray, currentPage);
 
   const goToPrev = () => {
     if (currentPage > 1) setPage(currentPage - 1);
   };
 
   const goToNext = () => {
-    if (currentPage < pages.length) setPage(currentPage + 1);
+    if (currentPage < totalPages) setPage(currentPage + 1);
   };
+
+  if (totalPages <= 1) return null;
 
   return (
     <div className={styles.pagination}>
       <div className={styles["pagination-inner"]}>
         <button
-          className={styles.prev}
+          className={
+            currentPage === 1
+              ? `${styles["prev-disabled"]} ${styles.prev}`
+              : styles.prev
+          }
           onClick={goToPrev}
           disabled={currentPage === 1}
         >
@@ -47,9 +55,13 @@ const Pagination: FC<PaginationProps> = ({ pages, currentPage, setPage }) => {
           </button>
         ))}
         <button
-          className={styles.next}
+          className={
+            currentPage === totalPages
+              ? `${styles.next} ${styles["next-disabled"]}`
+              : styles.next
+          }
           onClick={goToNext}
-          disabled={currentPage === pages.length}
+          disabled={currentPage === totalPages}
         >
           <ArrowIcon width={24} height={24} color="#2C3144" rotation={90} />
         </button>
