@@ -4,7 +4,7 @@ import {
   FavoriteIconEmpty,
   FavoriteIconFill,
 } from "../Icons/FavouriteIcon/FavouriteIcon";
-import type { Prod } from "../../utils/Prod";
+import type { Prod } from "../../utils/prod";
 
 interface ImageCardProps {
   prod: Prod;

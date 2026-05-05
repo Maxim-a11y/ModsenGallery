@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import ImageService from "../services/ImageService";
 import { useFetching } from "./useFetching";
-import type { Prod } from "../utils/Prod";
+import type { Prod } from "../utils/prod";
 import { useDebounce } from "./useDebounce";
 
 interface data {
