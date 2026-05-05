@@ -1,10 +1,12 @@
 import styles from "./Popup.module.css";
-import ArrowSvg from "../../assets/icons/arrow.svg?react";
 import type { Prod } from "../../utils/Prod";
 import type { FC } from "react";
-import FavouritesSvg from "../../assets/icons/Favourite.svg?react";
-import FavouritesSvgFilled from "../../assets/icons/Favourite-filled.svg?react";
+import {
+  FavoriteIconEmpty,
+  FavoriteIconFill,
+} from "../Icons/FavouriteIcon/FavouriteIcon";
 import Loader from "../Loader/Loader";
+import ArrowIcon from "../Icons/ArrowIcon/ArrowIcon";
 
 interface PopupProps {
   option: Prod;
@@ -40,7 +42,7 @@ const Popup: FC<PopupProps> = ({
             </div>
             <div className={styles["prod-inner"]}>
               <button className={styles.button} onClick={onPrev}>
-                <ArrowSvg className={styles.prev} />
+                <ArrowIcon width={24} height={24} rotation={-90} />
               </button>
               <div className={styles["popup-content"]}>
                 <img className={styles.img} src={option.url} alt="" />
@@ -51,15 +53,23 @@ const Popup: FC<PopupProps> = ({
                     onClick={onToggleFavourite}
                   >
                     {isFavourite ? (
-                      <FavouritesSvgFilled className={`${styles["svg"]}`} />
+                      <FavoriteIconFill
+                        width={24}
+                        height={24}
+                        color="#f17900"
+                      />
                     ) : (
-                      <FavouritesSvg className={`${styles["svg"]}`} />
+                      <FavoriteIconEmpty
+                        width={24}
+                        height={24}
+                        color="#f17900"
+                      />
                     )}
                   </div>
                 </div>
               </div>
               <button className={styles.button} onClick={onNext}>
-                <ArrowSvg className={styles.next} />
+                <ArrowIcon width={24} height={24} rotation={90} />
               </button>
             </div>
           </div>

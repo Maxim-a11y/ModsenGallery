@@ -1,9 +1,9 @@
 import type { FC } from "react";
 import styles from "./Footer.module.css";
 import LogoSvg from "../../assets/img/Logo2.svg?react";
-import InstagramSvg from "../../assets/icons/instagram.svg?react";
-import LinkedinSvg from "../../assets/icons/linkedin.svg?react";
-import YoutubeSvg from "../../assets/icons/youtube.svg?react";
+import YouTubeIcon from "../Icons/YouTubeIcon/YouTubeIcon";
+import InstagramIcon from "../Icons/InstagramIcon/InstagramIcon";
+import LinkedInIcon from "../Icons/LinkedInIcon/LinkedlnIcon";
 import { Link } from "react-router-dom";
 
 interface socialLink {
@@ -13,9 +13,18 @@ interface socialLink {
 
 const Footer: FC = () => {
   const socialNetworks: socialLink[] = [
-    { url: "", icon: <InstagramSvg /> },
-    { url: "", icon: <LinkedinSvg /> },
-    { url: "", icon: <YoutubeSvg /> },
+    {
+      url: "https://www.instagram.com/modsencompany/",
+      icon: <InstagramIcon width={24} height={24} color="#f17900" />,
+    },
+    {
+      url: "https://www.linkedin.com/uas/login?session_redirect=%2Fcompany%2F68534117",
+      icon: <LinkedInIcon width={24} height={24} color="#f17900" />,
+    },
+    {
+      url: "https://www.youtube.com/@modsencompany/featured",
+      icon: <YouTubeIcon width={24} height={24} color="#f17900" />,
+    },
   ];
 
   return (

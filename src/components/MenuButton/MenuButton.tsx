@@ -6,10 +6,17 @@ export interface MenuButtonProps {
   title: string;
   link: string;
   svg: React.ReactNode;
+  svgActive: React.ReactNode;
   active?: boolean;
 }
 
-const MenuButton: FC<MenuButtonProps> = ({ title, link, svg, active }) => {
+const MenuButton: FC<MenuButtonProps> = ({
+  title,
+  link,
+  svg,
+  active,
+  svgActive,
+}) => {
   return (
     <Link
       to={link}
@@ -17,7 +24,7 @@ const MenuButton: FC<MenuButtonProps> = ({ title, link, svg, active }) => {
         active ? `${styles.link} ${styles["link--active"]}` : styles.link
       }
     >
-      {svg}
+      {active ? svgActive : svg}
       <span>{title}</span>
     </Link>
   );

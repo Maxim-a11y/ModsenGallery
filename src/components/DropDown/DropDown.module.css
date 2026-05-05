@@ -19,10 +19,6 @@
   cursor: pointer;
 }
 
-.dropdown-btn--active svg {
-  transform: rotate(180deg);
-}
-
 .dropdown-options {
   position: absolute;
   top: calc(100% + 5px);
