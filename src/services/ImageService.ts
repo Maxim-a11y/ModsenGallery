@@ -1,14 +1,15 @@
 import axios from "axios";
-import { type Prod } from "../utils/prod";
+import { type Prod } from "../utils/Prod";
 
 const API_URL = "https://gallery-server-1vyj.onrender.com/images";
-const limit = 9;
+export const LIMIT = 9;
 
 interface ApiResponse {
   images: {
     data: Prod[];
     total_count: string;
     total_pages: string;
+    limit: string;
   };
 }
 
@@ -21,7 +22,8 @@ export interface FetchImagesParams {
 export interface FetchImagesResponse {
   data: Prod[];
   totalCount: number;
-  total_pages: string;
+  total_pages: number;
+  limit: number;
 }
 
 class ImageService {
@@ -32,15 +34,18 @@ class ImageService {
         name_like: params.searchQuery,
         _sort: params.sortType,
         _order: order,
-        _limit: limit,
+        _limit: LIMIT,
         _page: params.page,
       },
     });
 
+    const { data, total_count, total_pages, limit } = response.data.images;
+
     return {
-      data: response.data.images.data,
-      totalCount: Number(response.data.images["total_count"]),
-      total_pages: response.data.images["total_pages"],
+      data,
+      totalCount: Number(total_count),
+      total_pages: Number(total_pages),
+      limit: Number(limit),
     };
   }
 }
