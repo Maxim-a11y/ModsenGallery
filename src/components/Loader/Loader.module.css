@@ -28,3 +28,10 @@
   ) !important;
   animation: spinGradient 1s linear infinite;
 }
+
+@media (max-width: 1024px) {
+  .icon {
+    width: 89px;
+    height: 100px;
+  }
+}

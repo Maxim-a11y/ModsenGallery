@@ -3,8 +3,8 @@ import type { FC } from "react";
 import { Link, useLocation } from "react-router-dom";
 import MenuButton from "../MenuButton/MenuButton";
 import type { MenuButtonProps } from "../MenuButton/MenuButton";
-import ImagesSvg from "../../assets/icons/Images.svg?react";
-import FavouritesSvg from "../../assets/icons/Favourite.svg?react";
+import GalleryIcon from "../Icons/GalleryIcon/GalleryIcon";
+import { FavoriteIconEmpty } from "../Icons/FavouriteIcon/FavouriteIcon";
 import LogoSvg from "../../assets/img/Logo.svg?react";
 import styles from "./Header.module.css";
 
@@ -14,8 +14,18 @@ const Header: FC = () => {
   const { pathname } = useLocation();
 
   const nav: MenuButtonProps[] = [
-    { title: "Images", link: "/Images", svg: <ImagesSvg /> },
-    { title: "Favourites", link: "/Favourites", svg: <FavouritesSvg /> },
+    {
+      title: "Images",
+      link: "/Images",
+      svg: <GalleryIcon color="#ffffff" />,
+      svgActive: <GalleryIcon color="#ffb366" />,
+    },
+    {
+      title: "Favourites",
+      link: "/Favourites",
+      svg: <FavoriteIconEmpty color="#ffffff" />,
+      svgActive: <FavoriteIconEmpty color="#ffb366" />,
+    },
   ];
 
   return (
@@ -55,6 +65,7 @@ const Header: FC = () => {
                     title={item.title}
                     link={item.link}
                     svg={item.svg}
+                    svgActive={item.svgActive}
                     active={item.active ? item.active : pathname === item.link}
                   />
                 </li>

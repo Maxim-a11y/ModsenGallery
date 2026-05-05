@@ -4,6 +4,8 @@
   left: 0;
   width: 100vw;
   height: 100vh;
+  display: flex;
+  align-items: center;
   background-color: rgba(0, 0, 0, 0.5);
   z-index: 100;
 }
@@ -12,7 +14,6 @@
   max-width: 1088px;
   padding: 0 10px;
   margin-inline: auto;
-  margin-top: 90px;
 }
 
 .popup-top {
@@ -105,25 +106,4 @@
   left: 0;
   width: 100%;
   height: 100%;
-  transition:
-    opacity 0.2s,
-    color 0.2s;
-}
-
-.filled {
-  opacity: 0;
-  color: var(--primary-100);
-}
-
-.outline {
-  opacity: 1;
-  color: var(--primary-100);
-}
-
-.favorite-button:hover .outline {
-  opacity: 0;
-}
-
-.favorite-button:hover .filled {
-  opacity: 1;
 }

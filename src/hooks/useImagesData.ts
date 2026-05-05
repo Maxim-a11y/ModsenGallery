@@ -2,6 +2,7 @@ import { useState, useEffect, useRef } from "react";
 import ImageService from "../services/ImageService";
 import { useFetching } from "./useFetching";
 import type { Prod } from "../utils/prod";
+import { useDebounce } from "./useDebounce";
 
 interface data {
   prods: Prod[];
@@ -17,8 +18,10 @@ export const useImagesData = () => {
   const [totalPages, setTotalPages] = useState<number>(0);
   const [page, setPage] = useState<number>(1);
 
+  const debouncedSearchQuery = useDebounce(searchQuery, 450);
+
   const [fetchProds, isLoading, error] = useFetching(async () => {
-    const cacheKey = `${searchQuery}-${sortType}-${page}`;
+    const cacheKey = `${debouncedSearchQuery}-${sortType}-${page}`;
 
     if (cache.current[cacheKey]) {
       const cached = cache.current[cacheKey];
@@ -28,7 +31,7 @@ export const useImagesData = () => {
     }
 
     const response = await ImageService.getAll({
-      searchQuery,
+      searchQuery: debouncedSearchQuery,
       sortType,
       page,
     });
@@ -44,18 +47,28 @@ export const useImagesData = () => {
     setTotalPages(calculatedTotalPages);
   });
 
+  const changeSearchQuery = (query: string) => {
+    setSearchQuery(query);
+    setPage(1);
+  };
+
+  const changeSortType = (type: string) => {
+    setSortType(type);
+    setPage(1);
+  };
+
   useEffect(() => {
     fetchProds();
-  }, [searchQuery, sortType, page]);
+  }, [debouncedSearchQuery, sortType, page]);
 
   return {
     prods,
     isLoading,
     error,
     searchQuery,
-    setSearchQuery,
+    setSearchQuery: changeSearchQuery,
     sortType,
-    setSortType,
+    setSortType: changeSortType,
     page,
     setPage,
     totalPages,

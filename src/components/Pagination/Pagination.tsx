@@ -1,6 +1,6 @@
 import type { FC } from "react";
 import styles from "./Pagination.module.css";
-import ArrowSvg from "../../assets/icons/arrow.svg?react";
+import ArrowIcon from "../Icons/ArrowIcon/ArrowIcon";
 
 interface PaginationProps {
   pages: number[];
@@ -31,7 +31,7 @@ const Pagination: FC<PaginationProps> = ({ pages, currentPage, setPage }) => {
           onClick={goToPrev}
           disabled={currentPage === 1}
         >
-          <ArrowSvg className={styles["prev-svg"]} />
+          <ArrowIcon width={24} height={24} color="#2C3144" rotation={-95} />
         </button>
         {visiblePages.map((p) => (
           <button
@@ -51,7 +51,7 @@ const Pagination: FC<PaginationProps> = ({ pages, currentPage, setPage }) => {
           onClick={goToNext}
           disabled={currentPage === pages.length}
         >
-          <ArrowSvg className={styles["next-svg"]} />
+          <ArrowIcon width={24} height={24} color="#2C3144" rotation={90} />
         </button>
       </div>
     </div>

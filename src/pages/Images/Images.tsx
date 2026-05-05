@@ -10,11 +10,15 @@ import NotFoundImg from "../../assets/img/not-found-bg.png";
 import Popup from "../../components/Popup/Popup";
 import { useImagesData } from "../../hooks/useImagesData";
 import { useImagePopup } from "../../hooks/useImagePopup";
+import { useFavourite } from "../../hooks/useFavourite";
 
 const Images: FC = () => {
+  const { isFavourite, toggle } = useFavourite();
+
   const {
     prods,
     isLoading,
+    error,
     searchQuery,
     setSearchQuery,
     sortType,
@@ -38,6 +42,10 @@ const Images: FC = () => {
   }, [searchQuery, sortType, page]);
 
   const pagesArray = getPagesArray(totalPages);
+
+  if (error) {
+    throw new Error(error);
+  }
 
   return (
     <section className={styles.section}>
@@ -63,12 +71,20 @@ const Images: FC = () => {
                   { type: "data", name: "Sort by date" },
                 ]}
                 onClick={setSortType}
+                value={sortType}
               />
             </div>
             <div className={styles["catalog-cards"]}>
               {prods.map((prod, index) => (
                 <div key={prod.id} onClick={() => openPopup(index)}>
-                  <ImageCard prod={prod} />
+                  <ImageCard
+                    prod={prod}
+                    isFavourite={isFavourite(prod.id)}
+                    onToggleFavourite={(e) => {
+                      e.stopPropagation();
+                      toggle(prod);
+                    }}
+                  />
                 </div>
               ))}
             </div>
@@ -87,6 +103,11 @@ const Images: FC = () => {
           onNext={handleNext}
           onPrev={handlePrev}
           isLoading={isStepLoading}
+          isFavourite={isFavourite(selectedProd.id)}
+          onToggleFavourite={(e) => {
+            e.stopPropagation();
+            toggle(selectedProd);
+          }}
         />
       )}
     </section>

@@ -1,14 +1,22 @@
 import type { FC } from "react";
 import styles from "./ImageCard.module.css";
-import FavouritesSvg from "../../assets/icons/Favourite.svg?react";
-import FavouritesSvgFilled from "../../assets/icons/Favourite-filled.svg?react";
+import {
+  FavoriteIconEmpty,
+  FavoriteIconFill,
+} from "../Icons/FavouriteIcon/FavouriteIcon";
 import type { Prod } from "../../utils/prod";
 
 interface ImageCardProps {
   prod: Prod;
+  isFavourite: boolean;
+  onToggleFavourite: (e: React.MouseEvent) => void;
 }
 
-const ImageCard: FC<ImageCardProps> = ({ prod }) => {
+const ImageCard: FC<ImageCardProps> = ({
+  prod,
+  isFavourite,
+  onToggleFavourite,
+}) => {
   return (
     <div className={styles["card"]}>
       <div className={styles["card-top"]}>
@@ -16,11 +24,12 @@ const ImageCard: FC<ImageCardProps> = ({ prod }) => {
       </div>
       <div className={styles["card-bottom"]}>
         <h3 className={styles["card-title"]}>{prod.name}</h3>
-        <div className={styles["favorite-button"]}>
-          <FavouritesSvg className={`${styles["svg"]} ${styles["outline"]}`} />
-          <FavouritesSvgFilled
-            className={`${styles["svg"]} ${styles["filled"]}`}
-          />
+        <div className={styles["favorite-button"]} onClick={onToggleFavourite}>
+          {isFavourite ? (
+            <FavoriteIconFill width={24} height={24} color="#f17900" />
+          ) : (
+            <FavoriteIconEmpty width={24} height={24} color="#f17900" />
+          )}
         </div>
       </div>
     </div>

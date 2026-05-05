@@ -1,5 +1,6 @@
 import { type FC, useState } from "react";
 import styles from "./DropDown.module.css";
+import ArrowIcon from "../Icons/ArrowIcon/ArrowIcon";
 
 interface SortType {
   type: string;
@@ -9,18 +10,14 @@ interface SortType {
 interface DropDownProps {
   options: SortType[];
   onClick: (value: string) => void;
+  value: string;
 }
 
-const DropDown: FC<DropDownProps> = ({ options, onClick }) => {
-  const [sortType, setSortType] = useState<SortType>({
-    type: "name",
-    name: "Sort by name",
-  });
-
+const DropDown: FC<DropDownProps> = ({ options, onClick, value }) => {
+  const currentOption = options.find((opt) => opt.type === value) || options[0];
   const [showSelect, setShowSelect] = useState<boolean>(false);
 
   const selectHandler = (option: SortType) => {
-    setSortType(option);
     setShowSelect(false);
     onClick(option.type);
   };
@@ -36,20 +33,13 @@ const DropDown: FC<DropDownProps> = ({ options, onClick }) => {
         onClick={() => setShowSelect(!showSelect)}
       >
         <span className={styles["custom-option-selected"]}>
-          {sortType.name}
+          {currentOption.name}
         </span>
-        <svg
-          width="13"
-          height="8"
-          viewBox="0 0 13 8"
-          fill="none"
-          xmlns="http://www.w3.org/2000/svg"
-        >
-          <path
-            d="M6.364 4.95L11.314 0L12.728 1.414L6.364 7.778L0 1.414L1.414 0L6.364 4.95Z"
-            fill="#898989"
-          />
-        </svg>
+        {showSelect ? (
+          <ArrowIcon width={24} height={24} rotation={180} color="#898989" />
+        ) : (
+          <ArrowIcon width={24} height={24} color="#898989" />
+        )}
       </button>
       <ul
         className={

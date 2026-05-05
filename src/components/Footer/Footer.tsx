@@ -1,9 +1,9 @@
 import type { FC } from "react";
 import styles from "./Footer.module.css";
 import LogoSvg from "../../assets/img/Logo2.svg?react";
-import InstagramSvg from "../../assets/icons/instagram.svg?react";
-import LinkedinSvg from "../../assets/icons/linkedin.svg?react";
-import YoutubeSvg from "../../assets/icons/youtube.svg?react";
+import YouTubeIcon from "../Icons/YouTubeIcon/YouTubeIcon";
+import InstagramIcon from "../Icons/InstagramIcon/InstagramIcon";
+import LinkedInIcon from "../Icons/LinkedInIcon/LinkedlnIcon";
 import { Link } from "react-router-dom";
 
 interface socialLink {
@@ -13,9 +13,18 @@ interface socialLink {
 
 const Footer: FC = () => {
   const socialNetworks: socialLink[] = [
-    { url: "", icon: <InstagramSvg /> },
-    { url: "", icon: <LinkedinSvg /> },
-    { url: "", icon: <YoutubeSvg /> },
+    {
+      url: "https://www.instagram.com/modsencompany/",
+      icon: <InstagramIcon width={24} height={24} color="#f17900" />,
+    },
+    {
+      url: "https://www.linkedin.com/uas/login?session_redirect=%2Fcompany%2F68534117",
+      icon: <LinkedInIcon width={24} height={24} color="#f17900" />,
+    },
+    {
+      url: "https://www.youtube.com/@modsencompany/featured",
+      icon: <YouTubeIcon width={24} height={24} color="#f17900" />,
+    },
   ];
 
   return (
@@ -44,22 +53,22 @@ const Footer: FC = () => {
             <h2 className={styles.title}>Company</h2>
             <ul className={styles.list}>
               <li>
-                <Link to="/NotFound" className={styles["list-link"]}>
+                <Link to="/About" className={styles["list-link"]}>
                   About
                 </Link>
               </li>
               <li>
-                <Link to="/NotFound" className={styles["list-link"]}>
+                <Link to="/Features" className={styles["list-link"]}>
                   Features
                 </Link>
               </li>
               <li>
-                <Link to="/NotFound" className={styles["list-link"]}>
+                <Link to="/Works" className={styles["list-link"]}>
                   Works
                 </Link>
               </li>
               <li>
-                <Link to="/NotFound" className={styles["list-link"]}>
+                <Link to="/Career" className={styles["list-link"]}>
                   Career
                 </Link>
               </li>
@@ -69,22 +78,22 @@ const Footer: FC = () => {
             <h2 className={styles.title}>Help</h2>
             <ul className={styles.list}>
               <li>
-                <Link to="/NotFound" className={styles["list-link"]}>
+                <Link to="/Company support" className={styles["list-link"]}>
                   Company support
                 </Link>
               </li>
               <li>
-                <Link to="/NotFound" className={styles["list-link"]}>
+                <Link to="/Delivery details" className={styles["list-link"]}>
                   Delivery details
                 </Link>
               </li>
               <li>
-                <Link to="/NotFound" className={styles["list-link"]}>
+                <Link to="/Terms & conditions" className={styles["list-link"]}>
                   Terms & conditions
                 </Link>
               </li>
               <li>
-                <Link to="/NotFound" className={styles["list-link"]}>
+                <Link to="/Privacy policy" className={styles["list-link"]}>
                   Privacy policy
                 </Link>
               </li>

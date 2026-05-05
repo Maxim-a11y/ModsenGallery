@@ -40,6 +40,11 @@
   color: var(--neutral-100);
   background-color: transparent;
   cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.page:hover {
+  color: var(--primary-100);
 }
 
 .page--active {
