@@ -1,5 +1,5 @@
 import axios from "axios";
-import { type Prod } from "../utils/prod";
+import { type Prod } from "../types/prod";
 
 const API_URL = "https://gallery-server-1vyj.onrender.com/images";
 export const LIMIT = 9;

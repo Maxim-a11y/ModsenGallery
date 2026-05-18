@@ -2,31 +2,13 @@ import { useState } from "react";
 import type { FC } from "react";
 import { Link, useLocation } from "react-router-dom";
 import MenuButton from "../MenuButton/MenuButton";
-import type { MenuButtonProps } from "../MenuButton/MenuButton";
-import GalleryIcon from "../Icons/GalleryIcon/GalleryIcon";
-import { FavoriteIconEmpty } from "../Icons/FavouriteIcon/FavouriteIcon";
 import LogoSvg from "../../assets/img/Logo.svg?react";
 import styles from "./Header.module.css";
+import { nav } from "./Header.constants";
 
 const Header: FC = () => {
   const [toggleBurger, setToggleBurger] = useState<boolean>(false);
-
   const { pathname } = useLocation();
-
-  const nav: MenuButtonProps[] = [
-    {
-      title: "Images",
-      link: "/Images",
-      svg: <GalleryIcon color="#ffffff" />,
-      svgActive: <GalleryIcon color="#ffb366" />,
-    },
-    {
-      title: "Favourites",
-      link: "/Favourites",
-      svg: <FavoriteIconEmpty color="#ffffff" />,
-      svgActive: <FavoriteIconEmpty color="#ffb366" />,
-    },
-  ];
 
   return (
     <header className={styles.header}>
@@ -59,9 +41,10 @@ const Header: FC = () => {
             }
           >
             <ul className={styles.list}>
-              {nav.map((item, index) => (
-                <li className={styles["list-item"]} key={index}>
+              {nav.map((item) => (
+                <li className={styles["list-item"]} key={item.id}>
                   <MenuButton
+                    id={item.id}
                     title={item.title}
                     link={item.link}
                     svg={item.svg}

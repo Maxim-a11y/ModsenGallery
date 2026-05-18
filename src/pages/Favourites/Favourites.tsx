@@ -11,11 +11,11 @@ import Pagination from "../../components/Pagination/Pagination";
 import { usePagination } from "../../hooks/usePagination";
 
 const Favourites: FC = () => {
-  const favoriteItems = useAppSelector((state) => state.favourites.items);
+  const favouriteItems = useAppSelector((state) => state.items);
   const { isFavourite, toggle } = useFavourite();
 
   const { currentPage, setCurrentPage, totalPages, currentItems, startIndex } =
-    usePagination({ data: favoriteItems, limit: LIMIT });
+    usePagination({ data: favouriteItems, limit: LIMIT });
 
   const {
     selectedProd,
@@ -24,7 +24,7 @@ const Favourites: FC = () => {
     handlePrev,
     openPopup,
     closePopup,
-  } = useImagePopup(favoriteItems);
+  } = useImagePopup(favouriteItems);
 
   if (currentPage > totalPages && totalPages > 0) {
     setCurrentPage(totalPages);
@@ -35,7 +35,7 @@ const Favourites: FC = () => {
       <div className="container">
         <div className={styles["favourites-inner"]}>
           <h2 className={styles.title}>Favorite images</h2>
-          {favoriteItems.length === 0 ? (
+          {favouriteItems.length === 0 ? (
             <div className={styles["empty-page"]}>
               <p className={styles["empty-page-text"]}>
                 Your favorites list is empty

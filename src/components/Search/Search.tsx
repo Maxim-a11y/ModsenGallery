@@ -1,10 +1,6 @@
 import type { FC } from "react";
 import styles from "./Search.module.css";
-
-interface SearchProps {
-  placeholder: string;
-  onChange: (value: string) => void;
-}
+import type { SearchProps } from "./Search.types";
 
 const Search: FC<SearchProps> = ({ placeholder, onChange }) => {
   return (

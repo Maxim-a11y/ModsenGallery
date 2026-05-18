@@ -1,22 +1,16 @@
 import type { FC } from "react";
-import type { iconProps } from "../../../utils/icon";
+import styles from "./BurgerIcon.module.css";
 
-const BurgerIcon: FC<iconProps> = ({
-  width = 16,
-  height = 16,
-  color = "black",
-}) => {
+const BurgerIcon: FC = () => {
   return (
     <svg
-      width={width}
-      height={height}
+      className={styles.svg}
       viewBox="0 0 16 16"
-      fill={color}
       xmlns="http://www.w3.org/2000/svg"
     >
-      <path d="M14 12.083H2V10.583H14V12.083Z" fill={color} />
-      <path d="M14 8.75H2V7.25H14V8.75Z" fill={color} />
-      <path d="M14 5.41699H2V3.91699H14V5.41699Z" fill={color} />
+      <path d="M14 12.083H2V10.583H14V12.083Z" />
+      <path d="M14 8.75H2V7.25H14V8.75Z" />
+      <path d="M14 5.41699H2V3.91699H14V5.41699Z" />
     </svg>
   );
 };

@@ -2,12 +2,7 @@ import { useMemo, type FC } from "react";
 import styles from "./Pagination.module.css";
 import ArrowIcon from "../Icons/ArrowIcon/ArrowIcon";
 import { getPagesArray, getVisiblePages } from "../../utils/page";
-
-interface PaginationProps {
-  totalPages: number;
-  currentPage: number;
-  setPage: (p: number) => void;
-}
+import type { PaginationProps } from "./Pagination.types";
 
 const Pagination: FC<PaginationProps> = ({
   totalPages,
@@ -39,7 +34,9 @@ const Pagination: FC<PaginationProps> = ({
           onClick={goToPrev}
           disabled={currentPage === 1}
         >
-          <ArrowIcon width={24} height={24} color="#2C3144" rotation={-95} />
+          <ArrowIcon
+            classname={`${styles["arrow-icon"]} ${styles["arrow-icon--first"]}`}
+          />
         </button>
         {visiblePages.map((p) => (
           <button
@@ -63,7 +60,9 @@ const Pagination: FC<PaginationProps> = ({
           onClick={goToNext}
           disabled={currentPage === totalPages}
         >
-          <ArrowIcon width={24} height={24} color="#2C3144" rotation={90} />
+          <ArrowIcon
+            classname={`${styles["arrow-icon"]} ${styles["arrow-icon--last"]}`}
+          />
         </button>
       </div>
     </div>

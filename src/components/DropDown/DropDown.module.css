@@ -50,6 +50,16 @@
   background-color: var(--neutral-600);
 }
 
+.arrow-svg {
+  width: 16px !important;
+  height: 16px !important;
+  fill: var(--neutral-300) !important;
+}
+
+.arrow-svg-active {
+  rotate: 180deg;
+}
+
 @media (max-width: 768px) {
   .dropdown-btn {
     padding: 12px 16px;

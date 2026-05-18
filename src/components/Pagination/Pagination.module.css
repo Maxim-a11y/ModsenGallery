@@ -61,3 +61,17 @@
 .page--active:hover {
   color: var(--white);
 }
+
+.arrow-icon {
+  width: 16px !important;
+  height: 16px !important;
+  fill: var(--neutral-300) !important;
+}
+
+.arrow-icon--first {
+  rotate: -90deg;
+}
+
+.arrow-icon--last {
+  rotate: 90deg;
+}

@@ -1,10 +1,10 @@
 import { useAppDispatch, useAppSelector } from "../store/hooks";
-import { toggleFavourite } from "../store/slices/favouritesSlice";
-import { type Prod } from "../utils/prod";
+import { toggleFavourite } from "../store/favouritesReducer";
+import { type Prod } from "../types/prod";
 
 export const useFavourite = () => {
   const dispatch = useAppDispatch();
-  const favouriteItems = useAppSelector((state) => state.favourites.items);
+  const favouriteItems = useAppSelector((state) => state.items);
 
   const isFavourite = (id: number) =>
     favouriteItems.some((item) => item.id === id);

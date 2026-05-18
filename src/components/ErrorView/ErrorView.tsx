@@ -2,11 +2,7 @@ import styles from "./ErrorView.module.css";
 import NotFoundBg from "../../assets/img/not-found-bg.png";
 import type { FC } from "react";
 import Button from "../Button/Button";
-
-interface ErrorViewProps {
-  msg: string;
-  onRetry?: () => void;
-}
+import type { ErrorViewProps } from "./ErrorView.types";
 
 const ErrorView: FC<ErrorViewProps> = ({ msg, onRetry }) => {
   return (

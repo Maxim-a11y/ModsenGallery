@@ -1,5 +1,4 @@
 import styles from "./Popup.module.css";
-import type { Prod } from "../../utils/prod";
 import type { FC } from "react";
 import {
   FavoriteIconEmpty,
@@ -8,16 +7,7 @@ import {
 import Loader from "../Loader/Loader";
 import ArrowIcon from "../Icons/ArrowIcon/ArrowIcon";
 import CloseIcon from "../Icons/CloseIcon/CloseIcon";
-
-interface PopupProps {
-  option: Prod;
-  onClose: () => void;
-  onNext: () => void;
-  onPrev: () => void;
-  isLoading: boolean;
-  isFavourite: boolean;
-  onToggleFavourite: (e: React.MouseEvent) => void;
-}
+import type { PopupProps } from "./Popup.types";
 
 const Popup: FC<PopupProps> = ({
   option,
@@ -37,7 +27,7 @@ const Popup: FC<PopupProps> = ({
           <div className={styles.inner}>
             <div className={styles["popup-top"]}>
               <button className={styles["close"]} onClick={onClose}>
-                <CloseIcon width={32} height={32} color="#fff" />
+                <CloseIcon />
               </button>
             </div>
             <div className={styles["prod-inner"]}>
@@ -45,7 +35,9 @@ const Popup: FC<PopupProps> = ({
                 className={`${styles.button} ${styles.prev}`}
                 onClick={onPrev}
               >
-                <ArrowIcon width={24} height={24} rotation={-90} />
+                <ArrowIcon
+                  classname={`${styles["arrow-icon"]} ${styles["arrow-icon--first"]}`}
+                />
               </button>
               <div className={styles["popup-content"]}>
                 <img className={styles.img} src={option.url} alt="" />
@@ -57,15 +49,13 @@ const Popup: FC<PopupProps> = ({
                   >
                     {isFavourite ? (
                       <FavoriteIconFill
-                        width={24}
-                        height={24}
-                        color="#f17900"
+                        classname={styles["favourite-svg"]}
+                        isActive={false}
                       />
                     ) : (
                       <FavoriteIconEmpty
-                        width={24}
-                        height={24}
-                        color="#f17900"
+                        classname={styles["favourite-svg"]}
+                        isActive={true}
                       />
                     )}
                   </div>
@@ -75,7 +65,9 @@ const Popup: FC<PopupProps> = ({
                 className={`${styles.button} ${styles.next}`}
                 onClick={onNext}
               >
-                <ArrowIcon width={24} height={24} rotation={90} />
+                <ArrowIcon
+                  classname={`${styles["arrow-icon"]} ${styles["arrow-icon--last"]}`}
+                />
               </button>
             </div>
           </div>
