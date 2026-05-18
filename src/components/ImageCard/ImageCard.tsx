@@ -4,13 +4,7 @@ import {
   FavoriteIconEmpty,
   FavoriteIconFill,
 } from "../Icons/FavouriteIcon/FavouriteIcon";
-import type { Prod } from "../../utils/prod";
-
-interface ImageCardProps {
-  prod: Prod;
-  isFavourite: boolean;
-  onToggleFavourite: (e: React.MouseEvent) => void;
-}
+import type { ImageCardProps } from "./ImageCard.types";
 
 const ImageCard: FC<ImageCardProps> = ({
   prod,
@@ -26,9 +20,15 @@ const ImageCard: FC<ImageCardProps> = ({
         <h3 className={styles["card-title"]}>{prod.name}</h3>
         <div className={styles["favorite-button"]} onClick={onToggleFavourite}>
           {isFavourite ? (
-            <FavoriteIconFill width={24} height={24} color="#f17900" />
+            <FavoriteIconFill
+              isActive={true}
+              classname={styles["favourite-svg"]}
+            />
           ) : (
-            <FavoriteIconEmpty width={24} height={24} color="#f17900" />
+            <FavoriteIconEmpty
+              isActive={false}
+              classname={styles["favourite-svg"]}
+            />
           )}
         </div>
       </div>

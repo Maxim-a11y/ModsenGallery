@@ -1,16 +1,8 @@
-import { Component, type ErrorInfo, type ReactNode } from "react";
+import { Component, type ErrorInfo } from "react";
 import styles from "./ErrorBoundary.module.css";
 import Button from "../Button/Button";
 import NotFoundBg from "../../assets/img/not-found-bg.png";
-
-interface Props {
-  children: ReactNode;
-  fallback?: ReactNode;
-}
-
-interface State {
-  hasError: boolean;
-}
+import type { Props, State } from "./ErrorBoundary.types";
 
 class ErrorBoundary extends Component<Props, State> {
   public state: State = {

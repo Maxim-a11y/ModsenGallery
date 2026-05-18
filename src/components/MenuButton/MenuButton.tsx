@@ -1,14 +1,7 @@
 import type { FC } from "react";
 import { Link } from "react-router-dom";
 import styles from "./MenuButton.module.css";
-
-export interface MenuButtonProps {
-  title: string;
-  link: string;
-  svg: React.ReactNode;
-  svgActive: React.ReactNode;
-  active?: boolean;
-}
+import type { MenuButtonProps } from "./MenuButton.types";
 
 const MenuButton: FC<MenuButtonProps> = ({
   title,

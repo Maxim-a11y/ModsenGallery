@@ -11,6 +11,7 @@ import { useImagesData } from "../../hooks/useImagesData";
 import { useImagePopup } from "../../hooks/useImagePopup";
 import { useFavourite } from "../../hooks/useFavourite";
 import ErrorView from "../../components/ErrorView/ErrorView";
+import { options } from "./Images.constants";
 
 const Images: FC = () => {
   const { isFavourite, toggle } = useFavourite();
@@ -63,10 +64,7 @@ const Images: FC = () => {
             <div className={styles["catalog-top"]}>
               <h3 className={styles.logo}>Results</h3>
               <DropDown
-                options={[
-                  { type: "name", name: "Sort by name" },
-                  { type: "data", name: "Sort by date" },
-                ]}
+                options={options}
                 onClick={setSortType}
                 value={sortType}
               />

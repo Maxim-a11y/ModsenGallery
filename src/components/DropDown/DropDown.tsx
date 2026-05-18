@@ -1,17 +1,7 @@
 import { type FC, useState } from "react";
 import styles from "./DropDown.module.css";
 import ArrowIcon from "../Icons/ArrowIcon/ArrowIcon";
-
-interface SortType {
-  type: string;
-  name: string;
-}
-
-interface DropDownProps {
-  options: SortType[];
-  onClick: (value: string) => void;
-  value: string;
-}
+import type { DropDownProps, SortType } from "./DropDown.types";
 
 const DropDown: FC<DropDownProps> = ({ options, onClick, value }) => {
   const currentOption = options.find((opt) => opt.type === value) || options[0];
@@ -36,9 +26,11 @@ const DropDown: FC<DropDownProps> = ({ options, onClick, value }) => {
           {currentOption.name}
         </span>
         {showSelect ? (
-          <ArrowIcon width={24} height={24} rotation={180} color="#898989" />
+          <ArrowIcon classname={`${styles["arrow-svg"]}`} />
         ) : (
-          <ArrowIcon width={24} height={24} color="#898989" />
+          <ArrowIcon
+            classname={`${styles["arrow-svg"]} ${styles["arrow-svg-active"]}`}
+          />
         )}
       </button>
       <ul
@@ -48,11 +40,11 @@ const DropDown: FC<DropDownProps> = ({ options, onClick, value }) => {
             : styles["dropdown-options"]
         }
       >
-        {options.map((option, index) => (
+        {options.map((option) => (
           <li
             className={styles["dropdown-option"]}
+            key={option.id}
             onClick={() => selectHandler(option)}
-            key={index}
           >
             {option.name}
           </li>

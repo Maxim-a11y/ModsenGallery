@@ -1,0 +1,10 @@
+.svg {
+  width: 16px;
+  height: 16px;
+  fill: var(--white);
+  transition: fill 0.3s ease;
+}
+
+.svg--active {
+  fill: var(--primary-200);
+}

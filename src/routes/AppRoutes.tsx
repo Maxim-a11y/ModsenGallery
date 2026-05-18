@@ -8,8 +8,8 @@ const AppRoutes: FC = () => {
     <Routes>
       <Route path="/" element={<Layout />}>
         <Route index element={<Navigate to="/Images" replace />} />
-        {publicRoutes.map((route, index) => (
-          <Route key={index} path={route.path} element={route.element} />
+        {publicRoutes.map((route) => (
+          <Route key={route.id} path={route.path} element={route.element} />
         ))}
       </Route>
     </Routes>
